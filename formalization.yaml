@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Atkinson Upper Bound and Erdős–Szekeres Limit for Erdős Problem 256
+  description: Lean 4 formalization of Atkinson's 1961 upper bound log f(n) << n^(1/2) log n
+    (`Erdos256.erdos_256.variants.atkinson`) and the Erdős–Szekeres 1959 limit f(n)^(1/n) -> 1
+    (`Erdos256.erdos_256.variants.nthRoot_tendsto`) from FormalConjectures/ErdosProblems/256.lean.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CV
+  msc2020:
+  - 11C08
+  - 30C10
+  - 11B75
+sources:
+- title: On a problem of Erdős and Szekeres
+  authors:
+  - F. V. Atkinson
+  location: Canadian Mathematical Bulletin 4, 7–12 (1961)
+  type: paper
+  relationship: formalizes
+  note: Proves log f(n) << n^(1/2) log n via Fejér-weighted exponents on the unit circle (formalized as Erdos256.erdos_256.variants.atkinson).
+- title: On the product ∏_{k=1}^n (1 - z^{a_k})
+  authors:
+  - Paul Erdős
+  - George Szekeres
+  location: Académie Serbe des Sciences. Publications de l'Institut Mathématique 13, 29–34 (1959)
+  type: paper
+  relationship: formalizes
+  note: Proves lim_{n→∞} f(n)^(1/n) = 1 (formalized as Erdos256.erdos_256.variants.nthRoot_tendsto).
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/256.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/256.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos256.erdos_256.variants.atkinson, Erdos256.erdos_256.variants.nthRoot_tendsto.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/256.lean
+  relationship: adapts
+  note: Adapted Erdos256.erdos_256.variants.atkinson and Erdos256.erdos_256.variants.nthRoot_tendsto
+    from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: PALOMAR-2026-12-21-000013
+  relationship: relates_to
+  note: Prior Palomar entry for other variants of Erdős 256 (belov_konyagin / odlyzko);
+    no overlap with atkinson or nthRoot_tendsto.
+- id: PALOMAR-2026-12-25-000074
+  relationship: relates_to
+  note: Prior Palomar entry for sqrt_two_mul_lt_f variant of Erdős 256; no overlap
+    with atkinson or nthRoot_tendsto.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos256.erdos_256.variants.atkinson
+    and Erdos256.erdos_256.variants.nthRoot_tendsto from google-deepmind/formal-conjectures
+    (0 sorry in Solution.lean; Challenge.lean intentionally retains sorry placeholders
+    for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos256
+  statements:
+  - name: erdos_256.variants.atkinson
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/256.lean
+      at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_256.variants.nthRoot_tendsto
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/256.lean
+      at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
